@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>HCI Phase 1 — Εργαλείο Καταγραφής Ευχρηστίας (progress.upatras.gr)</title>
+  <link rel="stylesheet" href="tools.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Πάνω μπάρα τίτλου -->
+    <header class="top-header">
+      <div class="header-left">
+        <h1>Εργαλείο Καταγραφής Ευχρηστίας — progress.upatras.gr</h1>
+        <p class="subtitle">Φάση 1 • Desktop Logger Παρατηρητή (Χρονόμετρο, Κλικ, Σφάλματα &amp; Think-Aloud)</p>
+      </div>
+      <div class="header-right">
+        <a href="../app/index.html" class="top-link">Άνοιγμα Desktop Προσομοίωσης Progress</a>
+      </div>
+    </header>
+
+    <!-- 1. Στοιχεία Συμμετέχοντα & Επιλογή Task -->
+    <section class="card">
+      <h2 class="card-title">1. Στοιχεία Συμμετέχοντα &amp; Επιλογή Task</h2>
+
+      <div class="form-row-4">
+        <div class="field-group">
+          <label for="participantId">Κωδικός Συμμετέχοντα</label>
+          <select id="participantId">
+            <option value="P1">P1</option>
+            <option value="P2">P2</option>
+            <option value="P3">P3</option>
+            <option value="P4">P4</option>
+            <option value="P5">P5</option>
+            <option value="P6">P6</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="department">Τμήμα</label>
+          <input type="text" id="department" placeholder="π.χ. Μηχανικών Η/Υ &amp; Πληροφορικής">
+        </div>
+
+        <div class="field-group">
+          <label for="semester">Έτος / Εξάμηνο</label>
+          <input type="text" id="semester" placeholder="π.χ. 3ο έτος / 6ο εξάμηνο">
+        </div>
+
+        <div class="field-group">
+          <label for="experience">Εμπειρία με progress</label>
+          <select id="experience">
+            <option value="Αρχάριος">Αρχάριος</option>
+            <option value="Μέτριος" selected>Μέτριος</option>
+            <option value="Προχωρημένος">Προχωρημένος</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="field-group task-select-group">
+          <label for="taskSelect">Επιλογή Σεναρίου (Phase 1 Desktop Tasks)</label>
+          <select id="taskSelect">
+            <option value="T1">T1: Πρόσβαση στο Ακαδημαϊκό Έργο (CAPTCHA + πρόσφατοι βαθμοί) [Optimal: 3 κλικ]</option>
+            <option value="T2">T2: Έλεγχος αναλυτικών προσπαθειών μαθήματος [Optimal: 1 κλικ]</option>
+            <option value="T3">T3: Εύρεση ECTS, ΔΜ, Κατεύθυνσης και Μ.Ο. (Δείκτες Απόδοσης) [Optimal: 0 κλικ / scroll]</option>
+            <option value="T4">T4: Φιλτράρισμα, συντελεστής βαρύτητας &amp; Export [Optimal: 2-3 κλικ]</option>
+            <option value="T5">T5: Έλεγχος Απόκτησης Τίτλου Σπουδών (κανόνες πτυχίου) [Optimal: 3 κλικ]</option>
+          </select>
+        </div>
+        <div class="task-info-box" id="taskInfoBox">
+          <strong>Optimal:</strong> 3 κλικ • Για το T1 μπορείτε να σημειώσετε και τον επιμέρους χρόνο CAPTCHA.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Κύρια Περιοχή Καταγραφής (2 στήλες desktop) -->
+    <div class="main-grid">
+      <!-- Αριστερή στήλη: Χρονόμετρο, Μετρητές, Αποθήκευση -->
+      <div class="left-col">
+        <!-- Χρονόμετρο -->
+        <section class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">2. Χρονόμετρο Προσπάθειας</h2>
+            <span id="timerStatusBadge" class="status-badge badge-idle">Έτοιμο</span>
+          </div>
+
+          <div class="timer-box">
+            <div class="timer-readout">
+              <span id="timerDisplay" class="timer-mmss">00:00</span>
+              <span id="timerSecondsDisplay" class="timer-sec">(0.0 δευτ.)</span>
+            </div>
+
+            <div class="timer-buttons">
+              <button type="button" id="btnStart" class="btn btn-green">Έναρξη</button>
+              <button type="button" id="btnPause" class="btn btn-amber">Παύση</button>
+              <button type="button" id="btnResetTimer" class="btn btn-grey">Μηδενισμός</button>
+            </div>
+          </div>
+
+          <div class="captcha-bar">
+            <button type="button" id="btnMarkCaptcha" class="btn btn-outline-blue">
+              Σημείωση Χρόνου CAPTCHA (προαιρετικό για T1)
+            </button>
+            <span id="captchaDisplay" class="captcha-value">CAPTCHA: —</span>
+            <button type="button" id="btnClearCaptcha" class="btn btn-small btn-grey" title="Καθαρισμός χρόνου CAPTCHA">Καθαρισμός</button>
+          </div>
+        </section>
+
+        <!-- Μετρητές -->
+        <section class="card">
+          <h2 class="card-title">3. Μετρητές Κλικ, Σφαλμάτων &amp; Βοήθειας</h2>
+
+          <!-- Μεγάλο κουμπί κλικ -->
+          <div class="click-counter-panel">
+            <div class="counter-info">
+              <span class="counter-label">Συνολικά Κλικ Χρήστη</span>
+              <span id="countClicks" class="counter-number big-number">0</span>
+            </div>
+            <div class="counter-actions">
+              <button type="button" id="btnAddClick" class="btn btn-click-main">+1 Κλικ</button>
+              <button type="button" id="btnUndoClick" class="btn btn-undo">-1 Undo</button>
+            </div>
+          </div>
+
+          <!-- Υπόλοιποι μετρητές σε 2x2 πλέγμα -->
+          <div class="counters-grid">
+            <div class="counter-tile tile-nav">
+              <div class="tile-top">
+                <span class="tile-label">Λάθος Μενού / Πλοήγησης</span>
+                <span id="countNavErrors" class="counter-number">0</span>
+              </div>
+              <div class="tile-buttons">
+                <button type="button" id="btnAddNavError" class="btn btn-error-nav">+1 Λάθος Μενού / Πλοήγησης</button>
+                <button type="button" id="btnUndoNavError" class="btn btn-small btn-grey" title="Αναίρεση">-1</button>
+              </div>
+            </div>
+
+            <div class="counter-tile tile-captcha">
+              <div class="tile-top">
+                <span class="tile-label">Λάθος CAPTCHA / Επανάληψη</span>
+                <span id="countCaptchaErrors" class="counter-number">0</span>
+              </div>
+              <div class="tile-buttons">
+                <button type="button" id="btnAddCaptchaError" class="btn btn-error-captcha">+1 Λάθος CAPTCHA / Επανάληψη</button>
+                <button type="button" id="btnUndoCaptchaError" class="btn btn-small btn-grey" title="Αναίρεση">-1</button>
+              </div>
+            </div>
+
+            <div class="counter-tile tile-other">
+              <div class="tile-top">
+                <span class="tile-label">Σφάλμα Κατανόησης / Φίλτρου</span>
+                <span id="countOtherErrors" class="counter-number">0</span>
+              </div>
+              <div class="tile-buttons">
+                <button type="button" id="btnAddOtherError" class="btn btn-error-other">+1 Σφάλμα Κατανόησης / Φίλτρου</button>
+                <button type="button" id="btnUndoOtherError" class="btn btn-small btn-grey" title="Αναίρεση">-1</button>
+              </div>
+            </div>
+
+            <div class="counter-tile tile-hint">
+              <div class="tile-top">
+                <span class="tile-label">Βοήθεια (Hint)</span>
+                <span id="countHints" class="counter-number">0</span>
+              </div>
+              <div class="tile-buttons">
+                <button type="button" id="btnAddHint" class="btn btn-hint">+1 Βοήθεια (Hint)</button>
+                <button type="button" id="btnUndoHint" class="btn btn-small btn-grey" title="Αναίρεση">-1</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Αποτέλεσμα & Αποθήκευση -->
+        <section class="card">
+          <h2 class="card-title">4. Αποτέλεσμα &amp; Αποθήκευση Προσπάθειας</h2>
+
+          <div class="outcome-group">
+            <span class="outcome-title">Αποτέλεσμα Task:</span>
+            <label class="radio-option outcome-success">
+              <input type="radio" name="outcomeScore" value="1" checked>
+              <span>Επιτυχία (1)</span>
+            </label>
+            <label class="radio-option outcome-partial">
+              <input type="radio" name="outcomeScore" value="0.5">
+              <span>Με βοήθεια (0.5)</span>
+            </label>
+            <label class="radio-option outcome-fail">
+              <input type="radio" name="outcomeScore" value="0">
+              <span>Αποτυχία (0)</span>
+            </label>
+          </div>
+
+          <div class="field-group trial-notes-group">
+            <label for="trialNotes">Σημειώσεις Προσπάθειας (προαιρετικό)</label>
+            <input type="text" id="trialNotes" placeholder="π.χ. Μπερδεύτηκε στο αριστερό μενού πριν βρει τα μαθήματα">
+          </div>
+
+          <div class="save-actions-row">
+            <button type="button" id="btnSaveTrial" class="btn btn-primary btn-large">Αποθήκευση Προσπάθειας</button>
+            <button type="button" id="btnResetCounters" class="btn btn-grey">Επαναφορά Μετρητών</button>
+            <span id="saveMessage" class="save-message"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Δεξιά στήλη: Think-Aloud -->
+      <div class="right-col">
+        <section class="card think-aloud-card">
+          <div class="card-header-row">
+            <h2 class="card-title">5. Σημειώσεις Think-Aloud</h2>
+            <span id="taStampPreview" class="stamp-preview">P1 • T1 • 00:00</span>
+          </div>
+
+          <p class="help-text">
+            Γράψτε γρήγορα σχόλια ή ατάκες του φοιτητή. Πατώντας «Προσθήκη Σημείωσης» (ή Enter) αποθηκεύεται αυτόματα ο τρέχων χρόνος, ο συμμετέχων και το task.
+          </p>
+
+          <div class="field-group">
+            <label for="taQuote">Δήλωση Φοιτητή (Think-Aloud)</label>
+            <input type="text" id="taQuote" placeholder="π.χ. «Δεν καταλαβαίνω τι είναι το ΔΜ εδώ...»">
+          </div>
+
+          <div class="ta-extra-row">
+            <div class="field-group">
+              <label for="taScreen">Οθόνη / Ενέργεια</label>
+              <input type="text" id="taScreen" placeholder="π.χ. Δείκτες Απόδοσης">
+            </div>
+            <div class="field-group">
+              <label for="taIssueId">Issue ID</label>
+              <input type="text" id="taIssueId" placeholder="π.χ. UP-07">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="taObserverNote">Παρατήρηση Ερευνητή (προαιρετικό)</label>
+            <input type="text" id="taObserverNote" placeholder="π.χ. Έκανε scroll πάνω-κάτω 2 φορές">
+          </div>
+
+          <div class="ta-buttons-row">
+            <button type="button" id="btnAddNote" class="btn btn-primary">Προσθήκη Σημείωσης</button>
+            <button type="button" id="btnClearNotes" class="btn btn-small btn-danger-outline">Καθαρισμός Σημειώσεων</button>
+          </div>
+
+          <div class="ta-list-header">
+            <span>Καταγεγραμμένες Σημειώσεις (<strong id="taCount">0</strong>)</span>
+          </div>
+
+          <div id="thinkAloudList" class="ta-list">
+            <div class="empty-note">Δεν έχουν προστεθεί σημειώσεις Think-Aloud ακόμα.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 3. Συνοπτικά Στατιστικά -->
+    <section class="card">
+      <h2 class="card-title">6. Συνοπτικά Στατιστικά (Live Summary)</h2>
+
+      <div class="summary-kpis">
+        <div class="kpi-box">
+          <div class="kpi-label">Σύνολο Προσπαθειών</div>
+          <div id="statTotalTrials" class="kpi-value">0</div>
+          <div id="statOutcomeBreakdown" class="kpi-sub">Πλήρεις: 0 • Με βοήθεια: 0 • Αποτυχίες: 0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Ποσοστό Ολοκλήρωσης</div>
+          <div id="statCompletionRate" class="kpi-value">—</div>
+          <div class="kpi-sub">Με βάση 1 / 0.5 / 0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Μέσος Χρόνος</div>
+          <div id="statAvgTime" class="kpi-value">—</div>
+          <div class="kpi-sub">δευτερόλεπτα</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Μέσα Κλικ</div>
+          <div id="statAvgClicks" class="kpi-value">—</div>
+          <div class="kpi-sub">ανά προσπάθεια</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Μέσα Συνολικά Σφάλματα</div>
+          <div id="statAvgErrors" class="kpi-value">—</div>
+          <div class="kpi-sub">Μενού + CAPTCHA + Άλλα</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Ανάλυση ανά Task (T1 – T5)</h3>
+      <table class="data-table summary-table">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Optimal Κλικ</th>
+            <th>Προσπάθειες (N)</th>
+            <th>Ολοκλήρωση (%)</th>
+            <th>Μ.Ο. Χρόνου (sec)</th>
+            <th>Μ.Ο. Κλικ</th>
+            <th>Μ.Ο. Σφαλμάτων</th>
+            <th>Μ.Ο. Hints</th>
+          </tr>
+        </thead>
+        <tbody id="perTaskSummaryBody">
+          <!-- Γεμίζει δυναμικά από το logger.js -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Πίνακας Καταγεγραμμένων Προσπαθειών & Εξαγωγή CSV -->
+    <section class="card">
+      <div class="table-toolbar">
+        <div>
+          <h2 class="card-title">7. Καταγεγραμμένες Προσπάθειες (<span id="trialsCountBadge">0</span>)</h2>
+        </div>
+        <div class="toolbar-buttons">
+          <button type="button" id="btnExportQuant" class="btn btn-green">Εξαγωγή Ποσοτικών (CSV)</button>
+          <button type="button" id="btnExportThinkAloud" class="btn btn-outline-blue">Εξαγωγή Think-Aloud (CSV)</button>
+          <button type="button" id="btnClearAllTrials" class="btn btn-danger">Διαγραφή Όλων</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Συμμετέχων</th>
+              <th>Task</th>
+              <th>Χρόνος (s)</th>
+              <th>CAPTCHA (s)</th>
+              <th>Κλικ (Opt.)</th>
+              <th>Μενού</th>
+              <th>CAPTCHA Λάθη</th>
+              <th>Κατανόηση / Φίλτρο</th>
+              <th>Hints</th>
+              <th>Αποτέλεσμα</th>
+              <th>Σημειώσεις</th>
+              <th>Ενέργεια</th>
+            </tr>
+          </thead>
+          <tbody id="trialsTableBody">
+            <tr>
+              <td colspan="13" class="empty-cell">Δεν έχουν καταγραφεί προσπάθειες ακόμα.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="logger.js"></script>
+</body>
+</html>
