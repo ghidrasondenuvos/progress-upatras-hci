@@ -1,0 +1,2 @@
+participant_id,task_id,task_name,optimal_clicks,actual_clicks,time_sec,captcha_time_sec,nav_errors,captcha_errors,other_errors,hints,outcome_score,notes
+DEMO_ONLY,T1,"Πρόσβαση στο Ακαδημαϊκό Έργο (CAPTCHA + πρόσφατοι βαθμοί)",3,5,48.5,14.2,1,1,0,0,1,"DEMO_ONLY - Παράδειγμα μορφής καταγραφής (διαγράψτε πριν την ανάλυση πραγματικών δεδομένων)"
