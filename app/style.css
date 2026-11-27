@@ -1,0 +1,1311 @@
+/* Βασικό στυλ SAP NetWeaver Portal (Desktop-only, 1280px+) */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Tahoma, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #1A1A1A;
+  background-color: #203980;
+}
+
+/* Εξωτερικό μπλε πλαίσιο - min-width 1200px (μόνο για Desktop) */
+.sap-outer-frame {
+  min-width: 1200px;
+  min-height: 100vh;
+  padding: 5px 6px 6px 6px;
+  background: linear-gradient(to bottom, #48619A 0%, #2C488D 55%, #203980 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.sap-portal-window {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #1C3068;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   1. ΕΠΑΝΩ ΙΔΡΥΜΑΤΙΚΟ BANNER (~68px)
+   ========================================================= */
+.top-banner {
+  height: 68px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #CFD8E3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 8px;
+}
+
+.banner-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.upatras-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crest-svg {
+  display: block;
+}
+
+.upatras-title {
+  line-height: 1.05;
+}
+
+.up-line1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: #8A2B26;
+}
+
+.up-line2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #8A2B26;
+}
+
+.up-line3 {
+  background: #8A2B26;
+  color: #F6E9CE;
+  font-size: 7.5px;
+  letter-spacing: 0.6px;
+  padding: 1px 4px;
+  text-align: center;
+  margin-top: 1px;
+}
+
+.campus-strip {
+  height: 56px;
+  border: 1px solid #D5DEE8;
+  overflow: hidden;
+}
+
+/* Σήμα ΕΣΠΑ 2007-2013 */
+.espa-badge {
+  border-left: 1px solid #E2E7EE;
+  padding-left: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.espa-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eu-flag {
+  width: 34px;
+  height: 24px;
+  background: #003399;
+  color: #FFCC00;
+  font-size: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  border: 1px solid #002366;
+}
+
+.eu-text {
+  font-size: 7.5px;
+  line-height: 1.15;
+  color: #2B4570;
+}
+
+.digital-gr {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-left: 1px solid #DDE3EC;
+  padding-left: 6px;
+}
+
+.dg-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F9D976, #C98A1A);
+  color: #1F2D46;
+  font-weight: bold;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+}
+
+.dg-title {
+  font-size: 9px;
+  color: #8C6322;
+}
+
+.dg-sub {
+  font-size: 7.5px;
+  color: #555555;
+}
+
+.espa-logo {
+  border-left: 1px solid #DDE3EC;
+  padding-left: 6px;
+  text-align: center;
+}
+
+.espa-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: #1E4F8F;
+  line-height: 1;
+}
+
+.espa-years {
+  font-size: 8px;
+  font-weight: bold;
+  color: #D88A1A;
+}
+
+.espa-bar {
+  height: 3px;
+  background: linear-gradient(to right, #1E4F8F 50%, #D88A1A 50%);
+  margin-top: 2px;
+}
+
+.espa-caption {
+  font-size: 7.5px;
+  color: #3E5678;
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+}
+
+/* Δεξί τμήμα banner */
+.banner-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #333333;
+}
+
+.search-label {
+  color: #3A4B63;
+}
+
+.top-search-input {
+  width: 105px;
+  height: 19px;
+  border: 1px solid #B5C2D1;
+  padding: 1px 4px;
+  font-size: 11px;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.search-icon-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 1px 3px;
+  color: #4A5B72;
+}
+
+.search-icon-btn:hover {
+  border-color: #B5C2D1;
+  background: #F0F4F9;
+}
+
+.banner-sep {
+  color: #B8C4D4;
+}
+
+.banner-link {
+  color: #2B4263;
+  text-decoration: none;
+}
+
+.banner-link:hover {
+  text-decoration: underline;
+  color: #16306B;
+}
+
+/* =========================================================
+   2. UTILITY BAR (22px)
+   ========================================================= */
+.utility-bar {
+  height: 22px;
+  background: linear-gradient(to bottom, #F4F6F9, #FEFEFF);
+  border-bottom: 1px solid #C8D3E1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 10px;
+  font-size: 11px;
+}
+
+.utility-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.util-btn {
+  color: #2B4263;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.util-btn:hover {
+  text-decoration: underline;
+}
+
+.util-disabled {
+  color: #9AA5B4;
+  cursor: default;
+}
+
+.util-disabled:hover {
+  text-decoration: none;
+}
+
+.utility-right {
+  color: #222222;
+}
+
+.util-dropdown-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.sap-dropdown {
+  position: absolute;
+  top: 19px;
+  left: 0;
+  min-width: 185px;
+  background: #FFFFFF;
+  border: 1px solid #8DA1BC;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 900;
+}
+
+.sap-dropdown-right {
+  left: auto;
+  right: 0;
+}
+
+.sap-dropdown-item {
+  padding: 5px 10px;
+  font-size: 11px;
+  color: #1F2E44;
+  cursor: pointer;
+  border-bottom: 1px solid #EEF2F7;
+}
+
+.sap-dropdown-item:hover {
+  background: #DCE8F6;
+}
+
+/* =========================================================
+   3. TOP TAB BAR (36px)
+   ========================================================= */
+.tab-bar {
+  height: 36px;
+  background: linear-gradient(to bottom, #E1E7EF, #FEFEFE);
+  border-bottom: 1px solid #9EB3CB;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 8px;
+}
+
+.top-tab {
+  padding: 7px 14px 6px 14px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #1C2E4A;
+  background: linear-gradient(to bottom, #D2DFEE, #A6BEDB);
+  border: 1px solid #8AA3C2;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  cursor: pointer;
+}
+
+/* =========================================================
+   4. WORKSPACE: ΑΡΙΣΤΕΡΟ ΜΕΝΟΥ (165px) + ΔΕΞΙΟ ΠΕΡΙΕΧΟΜΕΝΟ
+   ========================================================= */
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 580px;
+  background: #FFFFFF;
+}
+
+.left-sidebar {
+  width: 165px;
+  min-width: 165px;
+  max-width: 165px;
+  background: linear-gradient(to bottom, #455FAA 0%, #374F95 55%, #2C417D 100%);
+  color: #FFFFFF;
+  margin: 0 0 6px 2px;
+  border-radius: 0 0 8px 8px;
+  border-right: 1px solid #1E2E5C;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 6px 5px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-group-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.sidebar-collapse-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.sidebar-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.collapsed-sidebar {
+  width: 16px;
+  min-width: 16px;
+  background: linear-gradient(to bottom, #455FAA, #2C417D);
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  cursor: pointer;
+  margin: 0 0 6px 2px;
+  border-radius: 0 0 4px 4px;
+  font-size: 11px;
+}
+
+.sidebar-menu {
+  list-style: none;
+  margin: 4px 0 8px 0;
+  padding: 0;
+}
+
+.sidebar-item {
+  font-size: 11px;
+  color: #FFFFFF;
+  padding: 4px 8px 4px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  line-height: 1.35;
+}
+
+.sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-item.active {
+  background: #5373C4;
+  border-top: 1px solid #1E2B50;
+  border-bottom: 1px solid #1E2B50;
+}
+
+/* Δεξιά περιοχή περιεχομένου */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+}
+
+.breadcrumb-bar {
+  height: 24px;
+  background: linear-gradient(to bottom, #F7F9FC, #EBF0F6);
+  border-bottom: 1px solid #CFD9E5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 10px;
+  font-size: 11px;
+}
+
+.breadcrumb-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.crumb-link {
+  color: #2B4A9C;
+  text-decoration: none;
+}
+
+.crumb-link:hover {
+  text-decoration: underline;
+}
+
+.crumb-sep {
+  color: #77889E;
+}
+
+.crumb-current {
+  color: #333333;
+}
+
+.breadcrumb-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-bar-btn {
+  background: linear-gradient(to bottom, #FFFFFF, #E5ECF5);
+  border: 1px solid #B5C3D4;
+  color: #243854;
+  font-size: 10.5px;
+  font-family: Tahoma, Arial, sans-serif;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+
+.mini-bar-btn:hover {
+  background: linear-gradient(to bottom, #F4F8FD, #D5E2F1);
+}
+
+.content-area {
+  flex: 1;
+  padding: 10px 12px 24px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #FFFFFF;
+}
+
+/* Ειδική κλάση όταν δείχνουμε το PDF viewer του Εγχειριδίου Χρήσης */
+.content-area.pdf-mode {
+  padding: 0;
+  background: #282828;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   ΚΟΙΝΑ ΣΤΟΙΧΕΙΑ SAP (Κουμπιά, Headers, Πίνακες, Alerts)
+   ========================================================= */
+.sap-page-header {
+  background: linear-gradient(to bottom, #EBF1F7, #B2C4D9);
+  border: 1px solid #A4B7CD;
+  padding: 6px 10px;
+  font-size: 15px;
+  font-weight: bold;
+  font-style: italic;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.sap-section-title {
+  background: linear-gradient(to bottom, #DEE7F2, #C5D5E8);
+  border: 1px solid #9EB3CA;
+  border-bottom: none;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #1B2C45;
+  margin-top: 12px;
+}
+
+.sap-toolbar {
+  background: #BFD1E6;
+  border: 1px solid #9BB0C8;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Κλασικό χρυσοκίτρινο κουμπί SAP */
+.sap-btn {
+  background: linear-gradient(to bottom, #FFF9DF 0%, #F5E1A4 55%, #E4C574 100%);
+  border: 1px solid #9A8442;
+  border-radius: 2px;
+  color: #111111;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  padding: 2px 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sap-btn:hover {
+  background: linear-gradient(to bottom, #FFF2BF 0%, #ECCF7B 55%, #D9B352 100%);
+}
+
+.sap-btn:active {
+  background: #DFC06B;
+}
+
+.sap-btn-secondary {
+  background: linear-gradient(to bottom, #F8FAFD, #DCE6F2);
+  border: 1px solid #8EA5BF;
+  border-radius: 2px;
+  color: #1D304D;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.sap-btn-secondary:hover {
+  background: linear-gradient(to bottom, #EDF3FA, #C9D9EC);
+}
+
+/* Πλαίσιο πληροφοριών φοιτητή (όπως screenshot 2 & 3) */
+.student-summary-box {
+  background: #FFFFFF;
+  padding: 4px 6px 8px 4px;
+  display: flex;
+  margin-bottom: 4px;
+}
+
+.student-summary-table {
+  border-collapse: collapse;
+  border-right: 1px solid #D7E1EC;
+  padding-right: 16px;
+}
+
+.student-summary-table td {
+  padding: 2px 14px 2px 2px;
+  font-size: 11px;
+  vertical-align: top;
+}
+
+.student-summary-label {
+  font-weight: bold;
+  color: #1A1A1A;
+  white-space: nowrap;
+}
+
+/* Μηνύματα κατάστασης SAP */
+.sap-ok-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: #1A1A1A;
+}
+
+.sap-ok-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  background: #67B848;
+  border: 1px solid #357A1F;
+  color: #FFFFFF;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.sap-error-box {
+  background: #FDF1F0;
+  border: 1px solid #C95B4E;
+  color: #9E1F13;
+  padding: 5px 8px;
+  margin: 6px 0;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sap-info-box {
+  background: #EFF5FB;
+  border: 1px solid #9CB4CF;
+  color: #1C3657;
+  padding: 6px 9px;
+  margin: 6px 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.sap-warn-box {
+  background: #FFF9E6;
+  border: 1px solid #D3B45A;
+  color: #5C460B;
+  padding: 6px 9px;
+  margin: 6px 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Ενδείξεις πράσινου τετραγώνου / κόκκινου κύκλου από το εγχειρίδιο */
+.status-green-sq {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: #2EA036;
+  border: 1px solid #1C6B22;
+  vertical-align: middle;
+}
+
+.status-red-circle {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #D92B2B;
+  border: 1px solid #8A1414;
+  vertical-align: middle;
+}
+
+/* Γενικός πίνακας SAP για τις δευτερεύουσες οθόνες */
+.sap-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border: 1px solid #A3B7CE;
+  font-size: 11px;
+}
+
+.sap-table th {
+  background: linear-gradient(to bottom, #DFE8F3, #C5D4E6);
+  border: 1px solid #A3B7CE;
+  padding: 4px 6px;
+  text-align: left;
+  font-weight: normal;
+  color: #1B293E;
+}
+
+.sap-table td {
+  border: 1px solid #CED9E6;
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+
+.sap-table tr:nth-child(even) td {
+  background: #F6F9FC;
+}
+
+.sap-table tr.selected-row td {
+  background: #D7E7FA !important;
+}
+
+.sap-panel {
+  background: #E8F0F8;
+  border: 1px solid #A4B8CE;
+  padding: 10px;
+}
+
+.sap-input, .sap-select, .sap-textarea {
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  border: 1px solid #8EA5BF;
+  padding: 2px 5px;
+  background: #FFFFFF;
+  color: #1A1A1A;
+}
+
+.sap-input[readonly], .sap-input:disabled {
+  background: #E6EDF5;
+  color: #556478;
+}
+
+/* =========================================================
+   ΟΘΟΝΗ 1: ΕΓΧΕΙΡΙΔΙΟ ΧΡΗΣΗΣ (PDF VIEWER)
+   ========================================================= */
+.pdf-toolbar {
+  height: 38px;
+  background: #3C3C3C;
+  color: #E8E8E8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 12px;
+  border-bottom: 1px solid #1E1E1E;
+}
+
+.pdf-tb-left, .pdf-tb-center, .pdf-tb-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-path {
+  font-size: 11.5px;
+  color: #F0F0F0;
+  max-width: 290px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-page-input {
+  width: 28px;
+  background: #232323;
+  border: 1px solid #595959;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 11px;
+  padding: 2px;
+}
+
+.pdf-zoom-box {
+  background: #232323;
+  border: 1px solid #595959;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+
+.pdf-icon-btn {
+  background: transparent;
+  border: none;
+  color: #DEDEDE;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 5px;
+}
+
+.pdf-icon-btn:hover {
+  background: #525252;
+  border-radius: 2px;
+}
+
+.pdf-canvas {
+  flex: 1;
+  background: #282828;
+  overflow-y: auto;
+  padding: 16px 20px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pdf-sheet {
+  width: 680px;
+  background: #FFFFFF;
+  color: #1A1A1A;
+  padding: 34px 48px 26px 48px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.pdf-toc-heading {
+  font-size: 18px;
+  color: #2B548A;
+  font-weight: bold;
+  margin: 0 0 12px 0;
+}
+
+.pdf-toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.pdf-toc-row:hover {
+  background: #F0F5FC;
+}
+
+.pdf-toc-l0 { font-weight: bold; }
+.pdf-toc-l1 { padding-left: 14px; }
+.pdf-toc-l2 { padding-left: 34px; font-size: 12px; }
+
+.pdf-toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted #888888;
+  margin: 0 4px;
+}
+
+.pdf-section-h {
+  color: #2B548A;
+  font-size: 14px;
+  margin: 12px 0 4px 0;
+  border-bottom: 1px solid #DDE5F0;
+  padding-bottom: 2px;
+}
+
+.pdf-sheet-footer {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid #D5DCE6;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #555555;
+}
+
+/* =========================================================
+   ΟΘΟΝΗ 12: ΑΚΑΔΗΜΑΪΚΟ ΕΡΓΟ (ΒΗΜΑ 1 CAPTCHA & ΒΗΜΑ 2 ΠΙΝΑΚΑΣ)
+   ========================================================= */
+.captcha-panel {
+  background: #E2EBF4;
+  border: 1px solid #A8BCD2;
+  border-top: none;
+  padding: 12px 10px 14px 10px;
+}
+
+.captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.captcha-canvas {
+  border: 1px solid #444444;
+  display: block;
+  background: #CCCCCC;
+}
+
+.captcha-refresh-btn {
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(to bottom, #FFF8DC, #E5C878);
+  border: 1px solid #968142;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 0;
+  color: #222222;
+}
+
+.captcha-refresh-btn:hover {
+  background: #F4DC94;
+}
+
+/* Επίτηδες χωρίς label και placeholder (όπως στο πραγματικό progress.upatras.gr) */
+.captcha-input {
+  width: 115px;
+  height: 20px;
+  border: 1px solid #8DA3BC;
+  background: #FFFFFF;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  padding: 1px 4px;
+}
+
+/* Toolbar Ακαδημαϊκών Πληροφοριών με τα 4 read-only πεδία */
+.credits-toolbar {
+  background: #BFD1E6;
+  border: 1px solid #99AFC7;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.credit-field-label {
+  font-size: 10.5px;
+  color: #1A2433;
+}
+
+.credit-readonly {
+  width: 66px;
+  height: 18px;
+  background: #E1EBF4;
+  border: 1px solid #99AFC7;
+  text-align: right;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  padding: 0 4px;
+  color: #111111;
+}
+
+/* Πίνακας 14 στηλών με οριζόντιο scroll (ώστε το Weighting να κόβεται δεξιά σε 1280px) */
+.academic-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #9EB3CA;
+  border-top: none;
+  background: #FFFFFF;
+}
+
+.academic-table {
+  min-width: 1380px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.academic-table thead th {
+  background: linear-gradient(to bottom, #E1E9F3, #C6D5E7);
+  border: 1px solid #9EB3CA;
+  padding: 4px 5px;
+  text-align: left;
+  font-weight: normal;
+  color: #1D2A3D;
+  white-space: nowrap;
+}
+
+.filter-icon {
+  display: inline-block;
+  font-size: 9px;
+  color: #7A6329;
+  background: #F4E0A2;
+  border: 1px solid #B5994E;
+  padding: 0 2px;
+  margin-right: 3px;
+  line-height: 11px;
+}
+
+.filter-row td {
+  background: #E2EBF4;
+  border: 1px solid #B2C3D6;
+  padding: 2px 3px;
+  height: 22px;
+}
+
+.sap-filter-input {
+  width: 100%;
+  height: 17px;
+  border: 1px solid #8EA5BF;
+  background: #FFFFFF;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 10.5px;
+  padding: 0 3px;
+}
+
+.academic-table tbody td {
+  border: 1px solid #C8D4E2;
+  padding: 3px 5px;
+  white-space: nowrap;
+}
+
+/* Ακριβή παστέλ χρώματα των 14 στηλών (από screenshot3.png) */
+.col-sem { background-color: #DAEBB4; width: 92px; }
+.col-cat { background-color: #C2DCDC; width: 88px; }
+.col-code { background-color: #C2DCDC; width: 98px; }
+.col-title { background-color: #C2DCDC; min-width: 240px; }
+.col-grade { background-color: #FFFFFF; width: 78px; }
+.col-year { background-color: #FFFFFF; width: 88px; }
+.col-session { background-color: #FFFFFF; width: 112px; }
+.col-appr { background-color: #FFFFFF; width: 132px; }
+.col-bkg { background-color: #FFFFFF; width: 148px; }
+.col-num { background-color: #E7DBEE; text-align: right; width: 78px; }
+
+.course-link {
+  color: #2B4A9C;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.course-link:hover {
+  color: #11245A;
+}
+
+.grade-fail {
+  color: #A52715;
+  font-weight: bold;
+}
+
+/* =========================================================
+   ΥΠΟ-ΚΑΡΤΕΛΕΣ & SPLIT VIEW (Καρτέλα Φοιτητή, Έλεγχος Τίτλου κλπ.)
+   ========================================================= */
+.sub-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #96ADC6;
+  margin-top: 8px;
+}
+
+.sub-tab-btn {
+  background: linear-gradient(to bottom, #EDF2F8, #D2DFEE);
+  border: 1px solid #96ADC6;
+  border-bottom: none;
+  padding: 4px 10px;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  color: #243854;
+  cursor: pointer;
+}
+
+.sub-tab-btn.active {
+  background: #FFFFFF;
+  font-weight: bold;
+  color: #111111;
+  position: relative;
+  top: 1px;
+  padding-bottom: 5px;
+}
+
+.sub-tab-body {
+  background: #FFFFFF;
+  border: 1px solid #96ADC6;
+  border-top: none;
+  padding: 10px;
+}
+
+.split-view {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.split-left {
+  width: 39%;
+  min-width: 330px;
+}
+
+.split-right {
+  flex: 1;
+}
+
+.req-row {
+  cursor: pointer;
+}
+
+.req-row:hover td {
+  background: #E9F2FC !important;
+}
+
+/* Δένδρο Ακαδημαϊκής Δομής */
+.tree-list {
+  list-style: none;
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.tree-root {
+  padding-left: 2px;
+}
+
+.tree-node-row {
+  padding: 3px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tree-node-row:hover {
+  background: #E7F0FA;
+}
+
+.tree-toggle {
+  display: inline-block;
+  width: 13px;
+  text-align: center;
+  font-weight: bold;
+  color: #2B4A9C;
+}
+
+.tree-info {
+  color: #55667B;
+  font-size: 10.5px;
+  margin-left: 6px;
+}
+
+/* Φόρμες SAP */
+.form-grid {
+  border-collapse: collapse;
+}
+
+.form-grid td {
+  padding: 4px 8px 4px 2px;
+  vertical-align: middle;
+}
+
+.form-label {
+  font-weight: bold;
+  color: #22324A;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SAP MODAL (Προσπάθειες Μαθήματος / Κανόνες)
+   ========================================================= */
+.sap-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 32, 58, 0.45);
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sap-modal-box {
+  width: 600px;
+  background: #FFFFFF;
+  border: 2px solid #3C5998;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.sap-modal-header {
+  background: linear-gradient(to bottom, #5473BA, #344D8D);
+  color: #FFFFFF;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 11.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sap-modal-close {
+  background: #D9E4F2;
+  border: 1px solid #1E2E5C;
+  color: #1A1A1A;
+  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  line-height: 14px;
+}
+
+.sap-modal-body {
+  padding: 12px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.sap-modal-footer {
+  background: #E8F0F8;
+  border-top: 1px solid #B5C7DC;
+  padding: 6px 10px;
+  text-align: right;
+}
+
+/* =========================================================
+   ΒΟΗΘΗΤΙΚΗ ΜΠΑΡΑ ΠΑΡΑΤΗΡΗΣΗΣ HCI (Κάτω Δεξιά, πτυσσόμενη)
+   ========================================================= */
+.hci-widget {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2000;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.hci-pill-btn {
+  background: #1F2D46;
+  color: #FFFFFF;
+  border: 1px solid #6E87B5;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.hci-pill-btn:hover {
+  background: #2C4166;
+}
+
+.hci-panel {
+  width: 245px;
+  background: #1C263B;
+  color: #EEF3FA;
+  border: 1px solid #6E87B5;
+  border-radius: 6px;
+  padding: 9px 10px;
+  margin-top: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  font-size: 11px;
+}
+
+.hci-panel-title {
+  font-weight: bold;
+  color: #F6D87B;
+  border-bottom: 1px solid #394C70;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.hci-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  gap: 8px;
+}
+
+.hci-row strong {
+  color: #FFFFFF;
+  text-align: right;
+}
+
+.hci-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #394C70;
+}
+
+.hci-small-btn {
+  background: #364B73;
+  color: #FFFFFF;
+  border: 1px solid #6F88B8;
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.hci-small-btn:hover {
+  background: #486294;
+}
+
+.hci-logger-link {
+  color: #9BC5FF;
+  text-decoration: none;
+  font-size: 10.5px;
+}
+
+.hci-logger-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Υπηρεσίες Φοιτητή - Πανεπιστήμιο Πατρών (Progress Prototype)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Εξωτερικό μπλε πλαίσιο SAP NetWeaver (Desktop-only) -->
+  <div class="sap-outer-frame">
+    <div class="sap-portal-window">
+
+      <!-- 1. Επάνω Ιδρυματικό Banner -->
+      <header class="top-banner">
+        <div class="banner-left">
+          <!-- Θυρεός & Τίτλος Πανεπιστημίου Πατρών -->
+          <div class="upatras-logo">
+            <svg class="crest-svg" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#8A2B26" stroke="#621B18" stroke-width="2"></circle>
+              <circle cx="32" cy="32" r="24" fill="#F6EFE2" stroke="#C59B49" stroke-width="1.5"></circle>
+              <circle cx="32" cy="32" r="19" fill="none" stroke="#8A2B26" stroke-width="1" stroke-dasharray="2,2"></circle>
+              <text x="32" y="29" text-anchor="middle" font-size="9" font-family="Georgia, serif" font-weight="bold" fill="#8A2B26">ΠΠ</text>
+              <text x="32" y="40" text-anchor="middle" font-size="7" font-family="Tahoma, sans-serif" fill="#6B4C1E">1964</text>
+            </svg>
+            <div class="upatras-title">
+              <div class="up-line1">ΠΑΝΕΠΙΣΤΗΜΙΟ</div>
+              <div class="up-line2">ΠΑΤΡΩΝ</div>
+              <div class="up-line3">UNIVERSITY OF PATRAS</div>
+            </div>
+          </div>
+
+          <!-- Απλοποιημένη εικόνα Πανεπιστημιούπολης (inline SVG για offline λειτουργία) -->
+          <div class="campus-strip" aria-hidden="true">
+            <svg viewBox="0 0 210 58" width="195" height="56" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#87B1D9"></stop>
+                  <stop offset="100%" stop-color="#DCE9F6"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="210" height="58" fill="url(#skyGrad)"></rect>
+              <!-- Κτίριο Πρυτανείας -->
+              <polygon points="35,16 115,6 115,58 35,58" fill="#D5B47A" stroke="#8B6F41" stroke-width="1"></polygon>
+              <polygon points="115,24 180,32 180,58 115,58" fill="#C49A5E" stroke="#7A5D34" stroke-width="1"></polygon>
+              <!-- Παράθυρα -->
+              <rect x="44" y="22" width="14" height="10" fill="#465D75"></rect>
+              <rect x="64" y="20" width="14" height="10" fill="#465D75"></rect>
+              <rect x="84" y="18" width="18" height="10" fill="#465D75"></rect>
+              <rect x="44" y="38" width="14" height="10" fill="#3B4D61"></rect>
+              <rect x="64" y="37" width="14" height="10" fill="#3B4D61"></rect>
+              <rect x="84" y="36" width="18" height="10" fill="#3B4D61"></rect>
+              <rect x="124" y="36" width="44" height="8" fill="#51667C"></rect>
+              <!-- Δέντρα / Πράσινο -->
+              <circle cx="16" cy="44" r="14" fill="#3B6B2E"></circle>
+              <circle cx="30" cy="49" r="11" fill="#4D7E3A"></circle>
+              <circle cx="118" cy="46" r="12" fill="#457535"></circle>
+              <circle cx="195" cy="48" r="14" fill="#366229"></circle>
+              <rect x="0" y="52" width="210" height="6" fill="#5E6E46"></rect>
+            </svg>
+          </div>
+
+          <!-- Σήμα ΕΣΠΑ 2007-2013 -->
+          <div class="espa-badge">
+            <div class="espa-top-row">
+              <div class="eu-flag">
+                <span>★ ★</span>
+                <span>★ ★</span>
+              </div>
+              <div class="eu-text">
+                <strong>Ευρωπαϊκή Ένωση</strong><br>
+                Ευρωπαϊκό Ταμείο<br>
+                Περιφερειακής Ανάπτυξης
+              </div>
+              <div class="digital-gr">
+                <span class="dg-dot">i</span>
+                <div>
+                  <span class="dg-title">ψηφιακή<strong>ελλάδα</strong></span><br>
+                  <span class="dg-sub">Όλα είναι δυνατά</span>
+                </div>
+              </div>
+              <div class="espa-logo">
+                <div class="espa-name">ΕΣΠΑ</div>
+                <div class="espa-years">2007-2013</div>
+                <div class="espa-bar"></div>
+              </div>
+            </div>
+            <div class="espa-caption">
+              Με τη συγχρηματοδότηση της Ελλάδας και της Ευρωπαϊκής Ένωσης
+            </div>
+          </div>
+        </div>
+
+        <!-- Δεξιοί σύνδεσμοι & Αναζήτηση -->
+        <div class="banner-right">
+          <span class="search-label">Αναζήτηση:</span>
+          <input type="text" id="topSearchInput" class="top-search-input" onkeydown="if(event.key==='Enter') runTopSearch()">
+          <button type="button" class="search-icon-btn" onclick="runTopSearch()" title="Αναζήτηση υπηρεσίας">🔍▾</button>
+          <span class="banner-sep">|</span>
+          <a href="#" class="banner-link" onclick="newSessionAction(); return false;">Νέα Σύνοδος</a>
+          <span class="banner-sep">|</span>
+          <a href="#" class="banner-link" onclick="alert('SAP Store: εξωτερικός σύνδεσμος (δεν χρησιμοποιείται στο πρωτότυπο).'); return false;">SAP Store</a>
+          <span class="banner-sep">|</span>
+          <a href="#" class="banner-link" onclick="logoutAction(); return false;">Εξοδος από σύστημα</a>
+        </div>
+      </header>
+
+      <!-- 2. Γραμμή Εργαλείων / Utility Bar -->
+      <div class="utility-bar">
+        <div class="utility-left">
+          <a href="#" class="util-btn" id="btnBack" onclick="goBack(); return false;">◂ Πίσω</a>
+          <span class="util-btn util-disabled" title="Μη ενεργό">Προώθηση ▸</span>
+          <span class="util-dropdown-wrap">
+            <a href="#" class="util-btn" onclick="toggleHistoryMenu(); return false;">Ιστορικά στοιχεία</a>
+            <div id="historyDropdown" class="sap-dropdown" style="display:none;"></div>
+          </span>
+          <a href="#" class="util-btn" onclick="alert('Προτιμήσεις Πύλης: Γλώσσα Ελληνικά (EL), Θέμα SAP Tradeshow.'); return false;">Προτιμήσεις</a>
+          <a href="#" class="util-btn" onclick="toggleSidebar(); return false;">Προβολή</a>
+        </div>
+        <div class="utility-right">
+          Καλωσήλθατε: <strong id="welcomeUser">ΝΙΚΟΛΑΟΣ ΠΑΠΑΔΟΠΟΥΛΟΣ</strong>
+        </div>
+      </div>
+
+      <!-- 3. Γραμμή Καρτελών (Top Tab Bar) -->
+      <div class="tab-bar">
+        <div class="top-tab active-tab" onclick="showPage('manual')">Υπηρεσίες Φοιτητή</div>
+      </div>
+
+      <!-- 4. Κύριος Χώρος Εργασίας (Αριστερό Μενού + Περιεχόμενο) -->
+      <div class="workspace">
+        <!-- Αριστερό μπλε μενού (165px) -->
+        <aside id="leftSidebar" class="left-sidebar">
+          <div class="sidebar-top-row">
+            <span class="sidebar-group-title">▾ Φοιτητής</span>
+            <button type="button" class="sidebar-collapse-btn" onclick="toggleSidebar()" title="Απόκρυψη μενού">◂</button>
+          </div>
+          <ul id="sidebarMenu" class="sidebar-menu">
+            <!-- Γεμίζει δυναμικά από app.js με τα 17 στοιχεία -->
+          </ul>
+        </aside>
+
+        <!-- Κλειστή λωρίδα sidebar όταν γίνει collapse -->
+        <div id="collapsedSidebar" class="collapsed-sidebar" style="display:none;" onclick="toggleSidebar()" title="Εμφάνιση μενού">
+          <span>▸</span>
+        </div>
+
+        <!-- Δεξιό τμήμα περιεχομένου -->
+        <main class="main-area">
+          <!-- Γραμμή Breadcrumb + Πλήρης Οθόνη / Επιλογές -->
+          <div class="breadcrumb-bar">
+            <div class="breadcrumb-left">
+              <a href="#" class="crumb-link" onclick="showPage('manual'); return false;">Υπηρεσίες Φοιτητή</a>
+              <span class="crumb-sep">&gt;</span>
+              <a href="#" class="crumb-link" onclick="showPage('manual'); return false;">Φοιτητής</a>
+              <span class="crumb-sep">&gt;</span>
+              <span id="crumbCurrent" class="crumb-current">Εγχειρίδιο Χρήσης</span>
+            </div>
+            <div class="breadcrumb-right">
+              <button type="button" class="mini-bar-btn" onclick="toggleSidebar()">Πλήρης Οθόνη</button>
+              <span class="util-dropdown-wrap">
+                <button type="button" class="mini-bar-btn" onclick="toggleOptionsMenu()">Επιλογές ▾</button>
+                <div id="optionsDropdown" class="sap-dropdown sap-dropdown-right" style="display:none;">
+                  <div class="sap-dropdown-item" onclick="refreshCurrentPage()">Ανανέωση Σελίδας</div>
+                  <div class="sap-dropdown-item" onclick="window.print(); closeDropdowns();">Εκτύπωση</div>
+                  <div class="sap-dropdown-item" onclick="showPage('manual'); closeDropdowns();">Βοήθεια (Εγχειρίδιο)</div>
+                </div>
+              </span>
+            </div>
+          </div>
+
+          <!-- Κύριο Περιεχόμενο της εκάστοτε οθόνης -->
+          <div id="contentArea" class="content-area">
+            <!-- Γεμίζει δυναμικά από app.js -->
+          </div>
+        </main>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SAP-style Παράθυρο Λεπτομερειών (π.χ. Προσπάθειες Μαθήματος / Κανόνες) -->
+  <div id="sapModal" class="sap-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeSapModal()">
+    <div class="sap-modal-box">
+      <div class="sap-modal-header">
+        <span id="sapModalTitle">Λεπτομέρειες</span>
+        <button type="button" class="sap-modal-close" onclick="closeSapModal()">✕</button>
+      </div>
+      <div id="sapModalBody" class="sap-modal-body"></div>
+      <div class="sap-modal-footer">
+        <button type="button" class="sap-btn" onclick="closeSapModal()">Κλείσιμο</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Μικρό πτυσσόμενο βοηθητικό εργαλείο μέτρησης HCI (κάτω δεξιά) -->
+  <div id="hciWidget" class="hci-widget">
+    <button type="button" id="hciToggleBtn" class="hci-pill-btn" onclick="toggleHciWidget()">
+      HCI Μέτρηση <span id="hciArrow">▴</span>
+    </button>
+    <div id="hciPanel" class="hci-panel" style="display:none;">
+      <div class="hci-panel-title">Παρατηρητής HCI (Baseline)</div>
+      <div class="hci-row"><span>Οθόνη:</span> <strong id="hciScreenName">Εγχειρίδιο Χρήσης</strong></div>
+      <div class="hci-row"><span>Χρόνος:</span> <strong id="hciElapsed">0s</strong></div>
+      <div class="hci-row"><span>Κλικ:</span> <strong id="hciClicks">0</strong></div>
+      <div class="hci-row"><span>Αποτυχίες CAPTCHA:</span> <strong id="hciCaptchaFails">0</strong></div>
+      <div class="hci-actions">
+        <button type="button" class="hci-small-btn" onclick="resetHciStats()">Reset</button>
+        <a href="../tools/logger.html" target="_blank" class="hci-logger-link">Άνοιγμα Logger ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Απλά scripts χωρίς ES modules για να δουλεύει απευθείας με file:// -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
