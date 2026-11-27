@@ -1,0 +1,14 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Μην ανεβούν κατά λάθος αληθινά screenshots ή PDF με προσωπικά στοιχεία
+raw-screenshots/
+private/
+*.raw.png
+screenshot*.png
+progress_intro.pdf
